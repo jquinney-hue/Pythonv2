@@ -1,502 +1,729 @@
 [
   {
     "type": "for",
-    "title": "1. Sum of Range",
+    "title": "1. Daily Step Tracker",
+    "marks": 5,
+    "text": "<p>A fitness tracker records the number of steps a user walks each day for a week.</p><p>Write an algorithm that:</p><ul><li>creates a variable <code>total_steps</code> set to 0</li><li>uses a for loop to iterate 7 times (once for each day)</li><li>asks the user to input the steps for that day</li><li>adds the steps to the total</li><li>outputs the total at the end.</li></ul>",
+    "model": "total_steps = 0\nfor i in range(7):\n    steps = int(input(\"Enter steps: \"))\n    total_steps = total_steps + steps\nprint(total_steps)",
+    "scheme": ["Initialize total variable", "Loop 7 times", "Input integer", "Accumulate total", "Output result"],
+    "tests": [
+      {"name": "Week of 1000s", "inputs": ["1000", "1000", "1000", "1000", "1000", "1000", "1000"], "expected": "7000"}
+    ],
+    "walkthrough": [
+      {"text": "First, initialize a variable to keep track of the total steps.", "code": "total_steps = 0"},
+      {"text": "Set up a loop to run 7 times, representing the days of the week.", "code": "total_steps = 0\nfor i in range(7):"},
+      {"text": "Inside the loop, ask the user for input and convert it to an integer.", "code": "total_steps = 0\nfor i in range(7):\n    steps = int(input(\"Enter steps: \"))"},
+      {"text": "Add the daily steps to our running total.", "code": "total_steps = 0\nfor i in range(7):\n    steps = int(input(\"Enter steps: \"))\n    total_steps = total_steps + steps"},
+      {"text": "Finally, outside the loop, print the total.", "code": "total_steps = 0\nfor i in range(7):\n    steps = int(input(\"Enter steps: \"))\n    total_steps = total_steps + steps\nprint(total_steps)"}
+    ]
+  },
+  {
+    "type": "while",
+    "title": "2. Battery Charger",
     "marks": 4,
-    "text": "<p>Create an algorithm to calculate the sum of numbers.</p><ul><li>Ask the user for a number <code>n</code>.</li><li>Use a for loop to sum all numbers from 1 to <code>n</code> inclusive.</li><li>Output the total.</li></ul>",
-    "model": "n = int(input(\"Enter n: \"))\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)",
-    "scheme": ["Input integer", "Loop range(1, n+1)", "Accumulate total", "Output total"],
-    "tests": [{"name": "Sum to 5", "inputs": ["5"], "expected": "15"}, {"name": "Sum to 10", "inputs": ["10"], "expected": "55"}],
-    "walkthrough": [{"text": "Get the upper limit.", "code": "n = int(input())"}, {"text": "Init total.", "code": "total = 0"}, {"text": "Loop from 1 to n.", "code": "for i in range(1, n+1):\n    total += i"}, {"text": "Print.", "code": "print(total)"}]
+    "text": "<p>A smart battery charger monitors the charge level of a device.</p><p>Write an algorithm that:</p><ul><li>takes the current battery level as input</li><li>while the level is less than 100, outputs 'Charging...' and asks for the level again</li><li>outputs 'Fully Charged' when the loop finishes.</li></ul>",
+    "model": "level = int(input(\"Current level: \"))\nwhile level < 100:\n    print(\"Charging...\")\n    level = int(input(\"Current level: \"))\nprint(\"Fully Charged\")",
+    "scheme": ["Initial input", "While condition < 100", "Print status", "Update input inside loop", "Final output"],
+    "tests": [
+      {"name": "Charge up", "inputs": ["50", "80", "100"], "expected": "Fully Charged"}
+    ],
+    "walkthrough": [
+      {"text": "Get the initial battery level from the user.", "code": "level = int(input(\"Current level: \"))"},
+      {"text": "Create a loop that runs as long as the level is below 100.", "code": "level = int(input(\"Current level: \"))\nwhile level < 100:"},
+      {"text": "Inside the loop, tell the user it is charging, and crucially, ask for the new level to update the variable.", "code": "level = int(input(\"Current level: \"))\nwhile level < 100:\n    print(\"Charging...\")\n    level = int(input(\"Current level: \"))"},
+      {"text": "Once the loop breaks (level is 100 or more), print the final message.", "code": "level = int(input(\"Current level: \"))\nwhile level < 100:\n    print(\"Charging...\")\n    level = int(input(\"Current level: \"))\nprint(\"Fully Charged\")"}
+    ]
   },
   {
-    "type": "while",
-    "title": "2. Valid Age",
+    "type": "for",
+    "title": "3. Shopping Receipt",
     "marks": 4,
-    "text": "<p>Validate user age input.</p><ul><li>Ask for age.</li><li>While age is less than 0 or greater than 120, print 'Invalid' and ask again.</li><li>Print 'Accepted'.</li></ul>",
-    "model": "age = int(input(\"Age: \"))\nwhile age < 0 or age > 120:\n    print(\"Invalid\")\n    age = int(input(\"Age: \"))\nprint(\"Accepted\")",
-    "scheme": ["Input int", "While condition OR", "Re-input", "Output final"],
-    "tests": [{"name": "Valid", "inputs": ["25"], "expected": "Accepted"}, {"name": "Invalid then Valid", "inputs": ["-5", "130", "20"], "expected": "Accepted"}],
-    "walkthrough": [{"text": "Get initial age.", "code": "age = int(input())"}, {"text": "Loop if invalid.", "code": "while age < 0 or age > 120:"}, {"text": "Ask again.", "code": "    age = int(input())"}, {"text": "End.", "code": "print(\"Accepted\")"}]
-  },
-  {
-    "type": "for",
-    "title": "3. Count Vowels",
-    "marks": 5,
-    "text": "<p>Count vowels in a word.</p><ul><li>Ask for a word.</li><li>Iterate through characters.</li><li>Count if character is 'a', 'e', 'i', 'o', or 'u'.</li><li>Output count.</li></ul>",
-    "model": "word = input(\"Word: \")\ncount = 0\nfor char in word:\n    if char in \"aeiou\":\n        count += 1\nprint(count)",
-    "scheme": ["Input string", "Loop chars", "Check in string/list", "Increment", "Output"],
-    "tests": [{"name": "hello", "inputs": ["hello"], "expected": "2"}, {"name": "sky", "inputs": ["sky"], "expected": "0"}],
-    "walkthrough": [{"text": "Get word.", "code": "word = input()"}, {"text": "Loop chars.", "code": "for char in word:"}, {"text": "Check vowel.", "code": "    if char in 'aeiou':"}, {"text": "Count.", "code": "        count += 1"}]
+    "text": "<p>A supermarket self-checkout needs to sum up the prices of 5 items.</p><p>Write an algorithm that:</p><ul><li>loops 5 times</li><li>asks for the price of an item (float)</li><li>adds it to a total</li><li>outputs the final bill amount.</li></ul>",
+    "model": "bill = 0.0\nfor i in range(5):\n    price = float(input(\"Price: \"))\n    bill = bill + price\nprint(bill)",
+    "scheme": ["Init bill", "Loop 5", "Input float", "Add to bill", "Print"],
+    "tests": [{"name": "Ones", "inputs": ["1.0", "1.0", "1.0", "1.0", "1.0"], "expected": "5.0"}],
+    "walkthrough": [
+      {"text": "Start the bill at 0.0.", "code": "bill = 0.0"},
+      {"text": "Create a loop that runs 5 times.", "code": "bill = 0.0\nfor i in range(5):"},
+      {"text": "Ask for the price (as a decimal number) and add it to the bill.", "code": "bill = 0.0\nfor i in range(5):\n    price = float(input(\"Price: \"))\n    bill = bill + price"},
+      {"text": "Print the result.", "code": "bill = 0.0\nfor i in range(5):\n    price = float(input(\"Price: \"))\n    bill = bill + price\nprint(bill)"}
+    ]
   },
   {
     "type": "while",
-    "title": "4. Guess Number",
+    "title": "4. Valid Username",
     "marks": 5,
-    "text": "<p>Guessing game (Secret is 50).</p><ul><li>Ask for guess.</li><li>While guess is not 50, print 'Wrong' and ask again.</li><li>Print 'Correct'.</li></ul>",
-    "model": "g = int(input(\"Guess: \"))\nwhile g != 50:\n    print(\"Wrong\")\n    g = int(input(\"Guess: \"))\nprint(\"Correct\")",
-    "scheme": ["Input int", "While !=", "Output Wrong", "Re-input", "Output Correct"],
-    "tests": [{"name": "Immediate", "inputs": ["50"], "expected": "Correct"}, {"name": "Retry", "inputs": ["10", "50"], "expected": "Correct"}],
-    "walkthrough": [{"text": "Input.", "code": "g = int(input())"}, {"text": "Loop.", "code": "while g != 50:"}, {"text": "Retry.", "code": "    g = int(input())"}, {"text": "Done.", "code": "print(\"Correct\")"}]
+    "text": "<p>A website requires a username to be at least 5 characters long.</p><p>Write an algorithm that:</p><ul><li>asks the user to enter a username</li><li>while the length of the username is less than 5, prints 'Too short' and asks again</li><li>prints 'Username accepted' at the end.</li></ul>",
+    "model": "user = input(\"Username: \")\nwhile len(user) < 5:\n    print(\"Too short\")\n    user = input(\"Username: \")\nprint(\"Username accepted\")",
+    "scheme": ["Input", "While len < 5", "Error message", "Re-input", "Success message"],
+    "tests": [{"name": "Short then long", "inputs": ["Bob", "Bobby"], "expected": "Username accepted"}],
+    "walkthrough": [
+      {"text": "Ask for the first attempt.", "code": "user = input(\"Username: \")"},
+      {"text": "Check if the length is strictly less than 5.", "code": "user = input(\"Username: \")\nwhile len(user) < 5:"},
+      {"text": "If it is short, print an error and ask again.", "code": "user = input(\"Username: \")\nwhile len(user) < 5:\n    print(\"Too short\")\n    user = input(\"Username: \")"},
+      {"text": "Finish with a success message.", "code": "user = input(\"Username: \")\nwhile len(user) < 5:\n    print(\"Too short\")\n    user = input(\"Username: \")\nprint(\"Username accepted\")"}
+    ]
   },
   {
     "type": "for",
-    "title": "5. List Squares",
+    "title": "5. Countdown Timer",
     "marks": 4,
-    "text": "<p>Print square numbers.</p><ul><li>Ask for a number <code>n</code>.</li><li>Loop from 1 to <code>n</code>.</li><li>Print the square of each number (e.g., '3 squared is 9').</li></ul>",
-    "model": "n = int(input(\"N: \"))\nfor i in range(1, n + 1):\n    print(str(i) + \" squared is \" + str(i*i))",
-    "scheme": ["Input int", "Loop range", "Calculate square", "Format output"],
-    "tests": [{"name": "3", "inputs": ["3"], "expected": "3 squared is 9"}],
-    "walkthrough": [{"text": "Get N.", "code": "n = int(input())"}, {"text": "Loop.", "code": "for i in range(1, n+1):"}, {"text": "Print.", "code": "    print(str(i) + ' squared is ' + str(i*i))"}]
+    "text": "<p>A rocket launch sequence needs a countdown.</p><p>Write an algorithm that:</p><ul><li>takes a starting number <code>n</code> as input</li><li>uses a for loop to count backwards from <code>n</code> down to 1</li><li>prints each number</li><li>prints 'Blast off!' at the end.</li></ul>",
+    "model": "n = int(input(\"Start: \"))\nfor i in range(n, 0, -1):\n    print(i)\nprint(\"Blast off!\")",
+    "scheme": ["Input int", "Range(n, 0, -1)", "Print i", "Print final msg"],
+    "tests": [{"name": "3 to 1", "inputs": ["3"], "expected": "3\n2\n1\nBlast off!"}],
+    "walkthrough": [
+      {"text": "Get the starting number.", "code": "n = int(input(\"Start: \"))"},
+      {"text": "Use range with a step of -1 to go backwards. We stop at 0 (exclusive) to include 1.", "code": "n = int(input(\"Start: \"))\nfor i in range(n, 0, -1):"},
+      {"text": "Print the number inside the loop.", "code": "n = int(input(\"Start: \"))\nfor i in range(n, 0, -1):\n    print(i)"},
+      {"text": "Print the final message outside the loop.", "code": "n = int(input(\"Start: \"))\nfor i in range(n, 0, -1):\n    print(i)\nprint(\"Blast off!\")"}
+    ]
   },
   {
     "type": "while",
-    "title": "6. Password Retry",
+    "title": "6. Bank Account Overdraft",
     "marks": 5,
-    "text": "<p>Login system.</p><ul><li>Set <code>password</code> to 'secret'.</li><li>Ask user for input.</li><li>While input is not 'secret', print 'Access Denied' and ask again.</li><li>Print 'Access Granted'.</li></ul>",
-    "model": "pw = input(\"Password: \")\nwhile pw != \"secret\":\n    print(\"Access Denied\")\n    pw = input(\"Password: \")\nprint(\"Access Granted\")",
-    "scheme": ["Input", "While loop", "Check match", "Re-input", "Success msg"],
-    "tests": [{"name": "Wrong", "inputs": ["123", "secret"], "expected": "Access Granted"}, {"name": "Right", "inputs": ["secret"], "expected": "Access Granted"}],
-    "walkthrough": [{"text": "Input.", "code": "pw = input()"}, {"text": "Check.", "code": "while pw != 'secret':"}, {"text": "Retry.", "code": "    pw = input()"}, {"text": "End.", "code": "print('Access Granted')"}]
+    "text": "<p>A student has £100 in their bank account.</p><p>Write an algorithm that:</p><ul><li>sets <code>balance</code> to 100</li><li>while the balance is greater than 0, asks the user to withdraw an amount</li><li>subtracts the amount from the balance</li><li>prints 'Overdrawn' when the loop ends.</li></ul>",
+    "model": "balance = 100\nwhile balance > 0:\n    withdraw = int(input(\"Withdraw: \"))\n    balance = balance - withdraw\nprint(\"Overdrawn\")",
+    "scheme": ["Init balance", "While > 0", "Input int", "Subtract", "Print"],
+    "tests": [{"name": "Drain account", "inputs": ["50", "60"], "expected": "Overdrawn"}],
+    "walkthrough": [
+      {"text": "Set initial funds.", "code": "balance = 100"},
+      {"text": "Loop while money remains.", "code": "balance = 100\nwhile balance > 0:"},
+      {"text": "Get withdrawal amount and update balance.", "code": "balance = 100\nwhile balance > 0:\n    withdraw = int(input(\"Withdraw: \"))\n    balance = balance - withdraw"},
+      {"text": "End message.", "code": "balance = 100\nwhile balance > 0:\n    withdraw = int(input(\"Withdraw: \"))\n    balance = balance - withdraw\nprint(\"Overdrawn\")"}
+    ]
   },
   {
     "type": "for",
-    "title": "7. Find Max",
+    "title": "7. Exam Grade Averager",
     "marks": 5,
-    "text": "<p>Find largest number.</p><ul><li>Given list <code>nums = [5, 12, 3, 99, 4]</code>.</li><li>Use a for loop to find the highest number.</li><li>Output it.</li></ul>",
-    "model": "nums = [5, 12, 3, 99, 4]\nmax_n = nums[0]\nfor n in nums:\n    if n > max_n:\n        max_n = n\nprint(max_n)",
-    "scheme": ["Init max", "Loop list", "Compare", "Update", "Print"],
-    "tests": [{"name": "Default", "inputs": [], "expected": "99"}],
-    "walkthrough": [{"text": "Set list.", "code": "nums = [...]"}, {"text": "Set max.", "code": "max_n = nums[0]"}, {"text": "Loop.", "code": "for n in nums:\n    if n > max_n:\n        max_n = n"}]
+    "text": "<p>A teacher wants to calculate the average of 3 test papers.</p><p>Write an algorithm that:</p><ul><li>initializes <code>total</code> to 0</li><li>loops 3 times</li><li>asks for a test score</li><li>adds it to total</li><li>prints the average (total divided by 3) at the end.</li></ul>",
+    "model": "total = 0\nfor i in range(3):\n    score = int(input(\"Score: \"))\n    total = total + score\nprint(total / 3)",
+    "scheme": ["Init total", "Loop 3", "Input", "Add", "Calc/Print Avg"],
+    "tests": [{"name": "Average 50", "inputs": ["40", "50", "60"], "expected": "50.0"}],
+    "walkthrough": [
+      {"text": "Init total.", "code": "total = 0"},
+      {"text": "Loop 3 times.", "code": "total = 0\nfor i in range(3):"},
+      {"text": "Get score and add.", "code": "total = 0\nfor i in range(3):\n    score = int(input(\"Score: \"))\n    total = total + score"},
+      {"text": "Calculate average.", "code": "total = 0\nfor i in range(3):\n    score = int(input(\"Score: \"))\n    total = total + score\nprint(total / 3)"}
+    ]
   },
   {
     "type": "while",
-    "title": "8. Balance Deplete",
+    "title": "8. PIN Lockout",
     "marks": 5,
-    "text": "<p>Spend money.</p><ul><li>Set <code>balance</code> to 100.</li><li>While <code>balance</code> > 0:</li><li>Ask for amount to spend.</li><li>Subtract from balance.</li><li>Output 'Empty' when done.</li></ul>",
-    "model": "bal = 100\nwhile bal > 0:\n    spend = int(input(\"Spend: \"))\n    bal -= spend\nprint(\"Empty\")",
-    "scheme": ["Init bal", "While > 0", "Input", "Subtract", "Output"],
-    "tests": [{"name": "Spend all", "inputs": ["100"], "expected": "Empty"}, {"name": "Spend bits", "inputs": ["50", "50"], "expected": "Empty"}],
-    "walkthrough": [{"text": "Init.", "code": "bal = 100"}, {"text": "Loop.", "code": "while bal > 0:"}, {"text": "Spend.", "code": "    bal -= int(input())"}]
+    "text": "<p>A phone locks after 3 incorrect PIN attempts.</p><p>Write an algorithm that:</p><ul><li>sets a variable <code>attempts</code> to 0</li><li>sets <code>correct_pin</code> to '1234'</li><li>while <code>attempts</code> < 3:</li><li>ask for input</li><li>if input matches <code>correct_pin</code>, print 'Unlocked' and break (stop)</li><li>else increase attempts</li><li>if loop finishes without unlocking, print 'Locked'.</li></ul>",
+    "model": "attempts = 0\ncorrect = '1234'\nwhile attempts < 3:\n    guess = input(\"PIN: \")\n    if guess == correct:\n        print(\"Unlocked\")\n        break\n    attempts = attempts + 1\nif attempts == 3:\n    print(\"Locked\")",
+    "scheme": ["Init vars", "While < 3", "Input", "Check match", "Break/Increment", "Final check"],
+    "tests": [{"name": "Fail 3 times", "inputs": ["0000", "1111", "2222"], "expected": "Locked"}, {"name": "Success", "inputs": ["1234"], "expected": "Unlocked"}],
+    "walkthrough": [
+      {"text": "Setup variables.", "code": "attempts = 0\ncorrect = '1234'"},
+      {"text": "Start loop.", "code": "attempts = 0\ncorrect = '1234'\nwhile attempts < 3:"},
+      {"text": "Get input and check success.", "code": "attempts = 0\ncorrect = '1234'\nwhile attempts < 3:\n    guess = input(\"PIN: \")\n    if guess == correct:\n        print(\"Unlocked\")\n        break"},
+      {"text": "Handle failure.", "code": "attempts = 0\ncorrect = '1234'\nwhile attempts < 3:\n    guess = input(\"PIN: \")\n    if guess == correct:\n        print(\"Unlocked\")\n        break\n    attempts = attempts + 1"},
+      {"text": "Check if locked.", "code": "attempts = 0\ncorrect = '1234'\nwhile attempts < 3:\n    # ... inside loop ...\n    attempts = attempts + 1\nif attempts == 3:\n    print(\"Locked\")"}
+    ]
   },
   {
     "type": "for",
-    "title": "9. Reverse String",
+    "title": "9. Warehouse Inventory",
+    "marks": 5,
+    "text": "<p>An inventory system needs to check if stock levels are low.</p><p>Given <code>stock = [50, 4, 100, 2, 60]</code>, write an algorithm that:</p><ul><li>loops through the <code>stock</code> list</li><li>checks if the item count is less than 5</li><li>if so, prints 'Reorder item'.</li></ul>",
+    "model": "stock = [50, 4, 100, 2, 60]\nfor item in stock:\n    if item < 5:\n        print(\"Reorder item\")",
+    "scheme": ["List def", "Loop", "Check < 5", "Print msg"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "Reorder item\nReorder item"}],
+    "walkthrough": [
+      {"text": "Define list.", "code": "stock = [50, 4, 100, 2, 60]"},
+      {"text": "Loop through items.", "code": "stock = [50, 4, 100, 2, 60]\nfor item in stock:"},
+      {"text": "Check condition.", "code": "stock = [50, 4, 100, 2, 60]\nfor item in stock:\n    if item < 5:"},
+      {"text": "Print warning.", "code": "stock = [50, 4, 100, 2, 60]\nfor item in stock:\n    if item < 5:\n        print(\"Reorder item\")"}
+    ]
+  },
+  {
+    "type": "while",
+    "title": "10. Thermostat Control",
     "marks": 4,
-    "text": "<p>Reverse a word.</p><ul><li>Ask for a word.</li><li>Create empty string <code>rev</code>.</li><li>Loop through word to prepend chars to <code>rev</code>.</li><li>Output <code>rev</code>.</li></ul>",
-    "model": "word = input(\"Word: \")\nrev = \"\"\nfor char in word:\n    rev = char + rev\nprint(rev)",
-    "scheme": ["Input", "Init empty", "Loop", "Prepend", "Print"],
-    "tests": [{"name": "abc", "inputs": ["abc"], "expected": "cba"}],
-    "walkthrough": [{"text": "Input.", "code": "word = input()"}, {"text": "Init.", "code": "rev = ''"}, {"text": "Loop.", "code": "for char in word:\n    rev = char + rev"}]
-  },
-  {
-    "type": "while",
-    "title": "10. Menu System",
-    "marks": 5,
-    "text": "<p>Simple Menu.</p><ul><li>Print '1. Play, 2. Quit'.</li><li>Ask for choice.</li><li>While choice is not '2', print 'Playing...' and ask again.</li><li>Print 'Bye'.</li></ul>",
-    "model": "print(\"1. Play, 2. Quit\")\nchoice = input(\"Choice: \")\nwhile choice != \"2\":\n    print(\"Playing...\")\n    choice = input(\"Choice: \")\nprint(\"Bye\")",
-    "scheme": ["Print menu", "Input", "While != 2", "Action", "Exit"],
-    "tests": [{"name": "Quit", "inputs": ["2"], "expected": "Bye"}, {"name": "Play then Quit", "inputs": ["1", "2"], "expected": "Playing..."}],
-    "walkthrough": [{"text": "Input.", "code": "choice = input()"}, {"text": "Loop.", "code": "while choice != '2':"}, {"text": "Action.", "code": "    print('Playing...')\n    choice = input()"}]
+    "text": "<p>A smart heater warms a room until it hits 20 degrees.</p><p>Write an algorithm that:</p><ul><li>takes the current temp as input</li><li>while temp is less than 20, prints 'Heating...' and takes input again</li><li>prints 'Target Reached'.</li></ul>",
+    "model": "temp = int(input())\nwhile temp < 20:\n    print(\"Heating...\")\n    temp = int(input())\nprint(\"Target Reached\")",
+    "scheme": ["Input", "While < 20", "Print", "Re-input", "End"],
+    "tests": [{"name": "Warm up", "inputs": ["15", "18", "21"], "expected": "Target Reached"}],
+    "walkthrough": [
+      {"text": "Get initial temp.", "code": "temp = int(input())"},
+      {"text": "Loop if cold.", "code": "temp = int(input())\nwhile temp < 20:"},
+      {"text": "Heat and check again.", "code": "temp = int(input())\nwhile temp < 20:\n    print(\"Heating...\")\n    temp = int(input())"},
+      {"text": "Done.", "code": "temp = int(input())\nwhile temp < 20:\n    print(\"Heating...\")\n    temp = int(input())\nprint(\"Target Reached\")"}
+    ]
   },
   {
     "type": "for",
-    "title": "11. Linear Search",
-    "marks": 5,
-    "text": "<p>Find a fruit.</p><ul><li>List: <code>fruits = ['apple', 'banana', 'orange']</code>.</li><li>Ask user for target fruit.</li><li>Loop through list. If match found, print 'Found'.</li></ul>",
-    "model": "fruits = ['apple', 'banana', 'orange']\ntarget = input(\"Target: \")\nfor f in fruits:\n    if f == target:\n        print(\"Found\")",
-    "scheme": ["List def", "Input", "Loop", "Compare", "Print"],
-    "tests": [{"name": "Found", "inputs": ["banana"], "expected": "Found"}, {"name": "Not Found", "inputs": ["pear"], "expected": ""}],
-    "walkthrough": [{"text": "Setup.", "code": "fruits = [...]"}, {"text": "Loop.", "code": "for f in fruits:"}, {"text": "Check.", "code": "    if f == target: print('Found')"}]
-  },
-  {
-    "type": "while",
-    "title": "12. Input Until Stop",
+    "title": "11. Odd Number Finder",
     "marks": 4,
-    "text": "<p>Echo input.</p><ul><li>Ask user for word.</li><li>While word is not 'stop', print word and ask again.</li><li>Print 'Stopped'.</li></ul>",
-    "model": "w = input()\nwhile w != \"stop\":\n    print(w)\n    w = input()\nprint(\"Stopped\")",
-    "scheme": ["Input", "While != stop", "Print", "Re-input", "End"],
-    "tests": [{"name": "Run", "inputs": ["hi", "there", "stop"], "expected": "Stopped"}],
-    "walkthrough": [{"text": "Input.", "code": "w = input()"}, {"text": "Loop.", "code": "while w != 'stop':\n    print(w)\n    w = input()"}]
-  },
-  {
-    "type": "for",
-    "title": "13. Count Negatives",
-    "marks": 5,
-    "text": "<p>Count negative numbers.</p><ul><li>List: <code>nums = [5, -2, 10, -5, -1]</code>.</li><li>Loop through list.</li><li>Count how many numbers are < 0.</li><li>Output count.</li></ul>",
-    "model": "nums = [5, -2, 10, -5, -1]\nc = 0\nfor n in nums:\n    if n < 0:\n        c += 1\nprint(c)",
-    "scheme": ["Init count", "Loop", "Check < 0", "Increment", "Print"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "3"}],
-    "walkthrough": [{"text": "Init.", "code": "c = 0"}, {"text": "Loop.", "code": "for n in nums:"}, {"text": "Check.", "code": "    if n < 0: c += 1"}]
+    "text": "<p>A system needs to identify odd numbers in a sequence.</p><p>Write an algorithm that:</p><ul><li>loops from 1 to 10</li><li>checks if the number is odd (hint: <code>i % 2 != 0</code>)</li><li>prints the number if it is odd.</li></ul>",
+    "model": "for i in range(1, 11):\n    if i % 2 != 0:\n        print(i)",
+    "scheme": ["Loop 1-10", "Mod check", "Print"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "1\n3\n5\n7\n9"}],
+    "walkthrough": [
+      {"text": "Loop 1 to 10.", "code": "for i in range(1, 11):"},
+      {"text": "Check odd using modulo.", "code": "for i in range(1, 11):\n    if i % 2 != 0:"},
+      {"text": "Print it.", "code": "for i in range(1, 11):\n    if i % 2 != 0:\n        print(i)"}
+    ]
   },
   {
     "type": "while",
-    "title": "14. Math Quiz",
+    "title": "12. Menu System",
     "marks": 5,
-    "text": "<p>Simple addition.</p><ul><li>Ask 'What is 2 + 2?'.</li><li>While answer is not '4', print 'Try again' and re-ask.</li><li>Print 'Correct'.</li></ul>",
-    "model": "ans = input(\"What is 2 + 2? \")\nwhile ans != \"4\":\n    print(\"Try again\")\n    ans = input(\"What is 2 + 2? \")\nprint(\"Correct\")",
-    "scheme": ["Input", "While != 4", "Msg", "Re-input", "End"],
-    "tests": [{"name": "Fail Pass", "inputs": ["5", "4"], "expected": "Correct"}, {"name": "Pass", "inputs": ["4"], "expected": "Correct"}],
-    "walkthrough": [{"text": "Ask.", "code": "ans = input()"}, {"text": "Loop.", "code": "while ans != '4':"}]
+    "text": "<p>A game menu asks the user to Play (1) or Quit (2).</p><p>Write an algorithm that:</p><ul><li>prints '1.Play 2.Quit'</li><li>takes user input</li><li>while input is not '2', prints 'Playing...' and asks for input again</li><li>prints 'Goodbye' at the end.</li></ul>",
+    "model": "print(\"1.Play 2.Quit\")\nchoice = input()\nwhile choice != \"2\":\n    print(\"Playing...\")\n    choice = input()\nprint(\"Goodbye\")",
+    "scheme": ["Print menu", "Input", "While != 2", "Msg", "Re-input", "End"],
+    "tests": [{"name": "Play once then quit", "inputs": ["1", "2"], "expected": "Goodbye"}],
+    "walkthrough": [
+      {"text": "Show menu and get choice.", "code": "print(\"1.Play 2.Quit\")\nchoice = input()"},
+      {"text": "Loop until quit.", "code": "print(\"1.Play 2.Quit\")\nchoice = input()\nwhile choice != \"2\":"},
+      {"text": "Play and re-ask.", "code": "print(\"1.Play 2.Quit\")\nchoice = input()\nwhile choice != \"2\":\n    print(\"Playing...\")\n    choice = input()"},
+      {"text": "Exit.", "code": "print(\"1.Play 2.Quit\")\nchoice = input()\nwhile choice != \"2\":\n    print(\"Playing...\")\n    choice = input()\nprint(\"Goodbye\")"}
+    ]
   },
   {
     "type": "for",
-    "title": "15. Countdown",
+    "title": "13. Name Formatter",
     "marks": 4,
-    "text": "<p>Countdown timer.</p><ul><li>Ask for start number.</li><li>Loop range backwards to 0 (inclusive).</li><li>Print numbers.</li></ul>",
-    "model": "n = int(input())\nfor i in range(n, -1, -1):\n    print(i)",
-    "scheme": ["Input", "Range(n, -1, -1)", "Print"],
-    "tests": [{"name": "3", "inputs": ["3"], "expected": "3\n2\n1\n0"}],
-    "walkthrough": [{"text": "Range args: start, stop, step.", "code": "range(n, -1, -1)"}]
+    "text": "<p>A database contains lowercase names: <code>names = ['ali', 'bea', 'cam']</code>.</p><p>Write an algorithm that:</p><ul><li>loops through the list</li><li>prints each name in uppercase (use <code>.upper()</code>).</li></ul>",
+    "model": "names = ['ali', 'bea', 'cam']\nfor n in names:\n    print(n.upper())",
+    "scheme": ["List", "Loop", "Print upper"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "ALI\nBEA\nCAM"}],
+    "walkthrough": [
+      {"text": "Define list.", "code": "names = ['ali', 'bea', 'cam']"},
+      {"text": "Loop.", "code": "names = ['ali', 'bea', 'cam']\nfor n in names:"},
+      {"text": "Print upper.", "code": "names = ['ali', 'bea', 'cam']\nfor n in names:\n    print(n.upper())"}
+    ]
   },
   {
     "type": "while",
-    "title": "16. Water Tank",
+    "title": "14. Valid Age Input",
     "marks": 5,
-    "text": "<p>Fill tank to 100.</p><ul><li><code>level = 0</code>.</li><li>While <code>level</code> < 100:</li><li>Ask input 'Add liters'.</li><li>Add to level.</li><li>Print 'Full'.</li></ul>",
-    "model": "level = 0\nwhile level < 100:\n    add = int(input(\"Add: \"))\n    level += add\nprint(\"Full\")",
-    "scheme": ["Init", "While < 100", "Input", "Accumulate", "End"],
-    "tests": [{"name": "Fill", "inputs": ["50", "60"], "expected": "Full"}],
-    "walkthrough": [{"text": "Init.", "code": "level = 0"}, {"text": "Loop.", "code": "while level < 100:"}, {"text": "Add.", "code": "    level += int(input())"}]
+    "text": "<p>An app is for users aged 18-100.</p><p>Write an algorithm that:</p><ul><li>asks for age</li><li>while age < 18 or age > 100, prints 'Invalid' and re-asks</li><li>prints 'Access Granted'.</li></ul>",
+    "model": "age = int(input(\"Age: \"))\nwhile age < 18 or age > 100:\n    print(\"Invalid\")\n    age = int(input(\"Age: \"))\nprint(\"Access Granted\")",
+    "scheme": ["Input", "While OR", "Msg", "Re-input", "End"],
+    "tests": [{"name": "Young then old then valid", "inputs": ["10", "105", "25"], "expected": "Access Granted"}],
+    "walkthrough": [
+      {"text": "Get age.", "code": "age = int(input(\"Age: \"))"},
+      {"text": "Validate range.", "code": "age = int(input(\"Age: \"))\nwhile age < 18 or age > 100:"},
+      {"text": "Retry loop.", "code": "age = int(input(\"Age: \"))\nwhile age < 18 or age > 100:\n    print(\"Invalid\")\n    age = int(input(\"Age: \"))"},
+      {"text": "Success.", "code": "age = int(input(\"Age: \"))\nwhile age < 18 or age > 100:\n    # ... loop ...\nprint(\"Access Granted\")"}
+    ]
   },
   {
     "type": "for",
-    "title": "17. List Average",
+    "title": "15. Dice Roll Statistics",
     "marks": 5,
-    "text": "<p>Calculate mean.</p><ul><li><code>nums = [10, 20, 30, 40]</code>.</li><li>Loop to calculate total.</li><li>Divide by length.</li><li>Print average.</li></ul>",
-    "model": "nums = [10, 20, 30, 40]\nt = 0\nfor n in nums:\n    t += n\nprint(t / len(nums))",
-    "scheme": ["Init total", "Loop", "Sum", "Divide", "Print"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "25.0"}],
-    "walkthrough": [{"text": "Sum.", "code": "for n in nums: t += n"}, {"text": "Avg.", "code": "t / len(nums)"}]
+    "text": "<p>A gamer rolled a dice 5 times: <code>rolls = [6, 2, 6, 1, 5]</code>.</p><p>Write an algorithm that:</p><ul><li>creates a variable <code>sixes</code> set to 0</li><li>loops through the list</li><li>increments <code>sixes</code> if the number is 6</li><li>prints the count of sixes.</li></ul>",
+    "model": "rolls = [6, 2, 6, 1, 5]\nsixes = 0\nfor r in rolls:\n    if r == 6:\n        sixes = sixes + 1\nprint(sixes)",
+    "scheme": ["List", "Init counter", "Loop", "Check 6", "Increment", "Print"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "2"}],
+    "walkthrough": [
+      {"text": "Setup data and counter.", "code": "rolls = [6, 2, 6, 1, 5]\nsixes = 0"},
+      {"text": "Loop.", "code": "rolls = [6, 2, 6, 1, 5]\nsixes = 0\nfor r in rolls:"},
+      {"text": "Count sixes.", "code": "rolls = [6, 2, 6, 1, 5]\nsixes = 0\nfor r in rolls:\n    if r == 6:\n        sixes = sixes + 1"},
+      {"text": "Result.", "code": "rolls = [6, 2, 6, 1, 5]\nsixes = 0\nfor r in rolls:\n    # ... loop ...\nprint(sixes)"}
+    ]
   },
   {
     "type": "while",
-    "title": "18. Pin Length",
+    "title": "16. Savings Goal",
     "marks": 5,
-    "text": "<p>Validate PIN length.</p><ul><li>Ask for PIN.</li><li>While length is not 4, print 'Error' and re-ask.</li><li>Print 'Saved'.</li></ul>",
-    "model": "pin = input(\"PIN: \")\nwhile len(pin) != 4:\n    print(\"Error\")\n    pin = input(\"PIN: \")\nprint(\"Saved\")",
-    "scheme": ["Input", "While len != 4", "Error", "Re-input", "End"],
-    "tests": [{"name": "Short", "inputs": ["12", "1234"], "expected": "Saved"}],
-    "walkthrough": [{"text": "Input.", "code": "pin = input()"}, {"text": "Check.", "code": "while len(pin) != 4:"}]
-  },
-  {
-    "type": "for",
-    "title": "19. Factorial",
-    "marks": 5,
-    "text": "<p>Calculate factorial.</p><ul><li>Ask for number <code>n</code>.</li><li>Init <code>fact = 1</code>.</li><li>Loop 1 to <code>n</code> multiplying <code>fact</code>.</li><li>Print <code>fact</code>.</li></ul>",
-    "model": "n = int(input())\nfact = 1\nfor i in range(1, n + 1):\n    fact *= i\nprint(fact)",
-    "scheme": ["Input", "Init 1", "Loop", "Multiply", "Print"],
-    "tests": [{"name": "5", "inputs": ["5"], "expected": "120"}],
-    "walkthrough": [{"text": "Init.", "code": "fact = 1"}, {"text": "Loop.", "code": "for i in range(1, n+1): fact *= i"}]
-  },
-  {
-    "type": "while",
-    "title": "20. Accumulate Target",
-    "marks": 5,
-    "text": "<p>Reach 50 points.</p><ul><li><code>score = 0</code>.</li><li>While <code>score</code> < 50:</li><li>Ask 'Points to add'.</li><li>Add to score.</li><li>Print 'Win'.</li></ul>",
-    "model": "score = 0\nwhile score < 50:\n    p = int(input())\n    score += p\nprint(\"Win\")",
+    "text": "<p>You want to save £50.</p><p>Write an algorithm that:</p><ul><li>sets <code>current</code> to 0</li><li>while <code>current</code> < 50:</li><li>ask user for deposit amount</li><li>add to <code>current</code></li><li>print 'Saved!' at the end.</li></ul>",
+    "model": "current = 0\nwhile current < 50:\n    d = int(input())\n    current += d\nprint(\"Saved!\")",
     "scheme": ["Init", "While < 50", "Input", "Add", "End"],
-    "tests": [{"name": "Win", "inputs": ["20", "30"], "expected": "Win"}],
-    "walkthrough": [{"text": "Loop.", "code": "while score < 50:"}, {"text": "Update.", "code": "    score += int(input())"}]
+    "tests": [{"name": "Save", "inputs": ["20", "30"], "expected": "Saved!"}],
+    "walkthrough": [
+      {"text": "Init.", "code": "current = 0"},
+      {"text": "Loop.", "code": "current = 0\nwhile current < 50:"},
+      {"text": "Add deposit.", "code": "current = 0\nwhile current < 50:\n    d = int(input())\n    current += d"},
+      {"text": "End.", "code": "current = 0\nwhile current < 50:\n    # ...\nprint(\"Saved!\")"}
+    ]
   },
   {
     "type": "for",
-    "title": "21. Times Table",
-    "marks": 4,
-    "text": "<p>7 Times Table.</p><ul><li>Loop from 1 to 12.</li><li>Print 'i x 7 = result'.</li></ul>",
-    "model": "for i in range(1, 13):\n    print(str(i) + \" x 7 = \" + str(i*7))",
-    "scheme": ["Loop 1-12", "Calc", "Print"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "12 x 7 = 84"}],
-    "walkthrough": [{"text": "Loop.", "code": "for i in range(1, 13):"}]
+    "title": "17. Spell Checker",
+    "marks": 5,
+    "text": "<p>Find if a word contains 'z'.</p><p>Write an algorithm that:</p><ul><li>inputs a word</li><li>loops through letters</li><li>if letter is 'z', print 'Found z' and break.</li></ul>",
+    "model": "w = input()\nfor c in w:\n    if c == 'z':\n        print(\"Found z\")\n        break",
+    "scheme": ["Input", "Loop", "Check z", "Print", "Break"],
+    "tests": [{"name": "zebra", "inputs": ["zebra"], "expected": "Found z"}],
+    "walkthrough": [
+      {"text": "Input.", "code": "w = input()"},
+      {"text": "Loop.", "code": "w = input()\nfor c in w:"},
+      {"text": "Check and break.", "code": "w = input()\nfor c in w:\n    if c == 'z':\n        print(\"Found z\")\n        break"}
+    ]
   },
   {
     "type": "while",
-    "title": "22. Valid Yes/No",
-    "marks": 5,
-    "text": "<p>Ask to continue.</p><ul><li>Ask 'Continue? (y/n)'.</li><li>While input is not 'y' and not 'n', ask again.</li><li>Print 'Done'.</li></ul>",
-    "model": "ans = input(\"Continue? \")\nwhile ans != \"y\" and ans != \"n\":\n    ans = input(\"Continue? \")\nprint(\"Done\")",
-    "scheme": ["Input", "While != y and != n", "Re-input", "End"],
-    "tests": [{"name": "Invalid", "inputs": ["x", "y"], "expected": "Done"}],
-    "walkthrough": [{"text": "Check both.", "code": "while ans != 'y' and ans != 'n':"}]
+    "title": "18. Chatbot Goodbye",
+    "marks": 4,
+    "text": "<p>A bot keeps talking until you say 'bye'.</p><p>Write an algorithm that:</p><ul><li>inputs text</li><li>while text is not 'bye', print 'Interesting' and re-input</li><li>print 'See ya'.</li></ul>",
+    "model": "t = input()\nwhile t != \"bye\":\n    print(\"Interesting\")\n    t = input()\nprint(\"See ya\")",
+    "scheme": ["Input", "While != bye", "Msg", "Re-input", "End"],
+    "tests": [{"name": "hello bye", "inputs": ["hello", "bye"], "expected": "See ya"}],
+    "walkthrough": [
+      {"text": "Input.", "code": "t = input()"},
+      {"text": "Loop condition.", "code": "t = input()\nwhile t != \"bye\":"},
+      {"text": "Chat loop.", "code": "t = input()\nwhile t != \"bye\":\n    print(\"Interesting\")\n    t = input()"},
+      {"text": "End.", "code": "t = input()\nwhile t != \"bye\":\n    # ...\nprint(\"See ya\")"}
+    ]
   },
   {
     "type": "for",
-    "title": "23. Odd Numbers",
+    "title": "19. Square Numbers",
     "marks": 4,
-    "text": "<p>Print odds.</p><ul><li>Loop from 1 to 20.</li><li>If number is odd, print it.</li><li>(Hint: use % 2 != 0).</li></ul>",
-    "model": "for i in range(1, 21):\n    if i % 2 != 0:\n        print(i)",
-    "scheme": ["Loop", "Mod check", "Print"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "1\n3\n5"}],
-    "walkthrough": [{"text": "Check odd.", "code": "if i % 2 != 0:"}]
+    "text": "<p>Print squares of 1 to 5.</p><p>Write an algorithm that:</p><ul><li>loops from 1 to 5</li><li>prints the number multiplied by itself.</li></ul>",
+    "model": "for i in range(1, 6):\n    print(i * i)",
+    "scheme": ["Range 1-6", "Calc", "Print"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "1\n4\n9\n16\n25"}],
+    "walkthrough": [
+      {"text": "Loop range.", "code": "for i in range(1, 6):"},
+      {"text": "Square.", "code": "for i in range(1, 6):\n    print(i * i)"}
+    ]
+  },
+  {
+    "type": "while",
+    "title": "20. Water Tank Filling",
+    "marks": 5,
+    "text": "<p>Fill a tank to 100 liters.</p><p>Write an algorithm that:</p><ul><li><code>water = 0</code></li><li>while <code>water</code> < 100:</li><li>input 'Add amount'</li><li>add to water</li><li>print 'Full'.</li></ul>",
+    "model": "water = 0\nwhile water < 100:\n    add = int(input(\"Add: \"))\n    water += add\nprint(\"Full\")",
+    "scheme": ["Init", "While < 100", "Input", "Add", "End"],
+    "tests": [{"name": "50 50", "inputs": ["50", "50"], "expected": "Full"}],
+    "walkthrough": [
+      {"text": "Init.", "code": "water = 0"},
+      {"text": "Loop.", "code": "water = 0\nwhile water < 100:"},
+      {"text": "Add.", "code": "water = 0\nwhile water < 100:\n    add = int(input(\"Add: \"))\n    water += add"},
+      {"text": "Done.", "code": "water = 0\nwhile water < 100:\n    # ...\nprint(\"Full\")"}
+    ]
+  },
+  {
+    "type": "for",
+    "title": "21. Grade Checker",
+    "marks": 5,
+    "text": "<p>Check who passed.</p><p>Given <code>marks = [40, 55, 30, 70]</code> (Pass is 50).</p><ul><li>Loop through list</li><li>If mark >= 50, print 'Pass'.</li></ul>",
+    "model": "marks = [40, 55, 30, 70]\nfor m in marks:\n    if m >= 50:\n        print(\"Pass\")",
+    "scheme": ["List", "Loop", "Check >= 50", "Print"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "Pass\nPass"}],
+    "walkthrough": [
+      {"text": "List.", "code": "marks = [40, 55, 30, 70]"},
+      {"text": "Loop.", "code": "marks = [40, 55, 30, 70]\nfor m in marks:"},
+      {"text": "Check.", "code": "marks = [40, 55, 30, 70]\nfor m in marks:\n    if m >= 50:\n        print(\"Pass\")"}
+    ]
+  },
+  {
+    "type": "while",
+    "title": "22. Bus Capacity",
+    "marks": 5,
+    "text": "<p>Board passengers until full (20).</p><p>Write an algorithm that:</p><ul><li><code>passengers = 0</code></li><li>while <code>passengers</code> < 20:</li><li>print 'Boarding...'</li><li>increment <code>passengers</code> by 1</li><li>print 'Bus Full'.</li></ul>",
+    "model": "p = 0\nwhile p < 20:\n    print(\"Boarding...\")\n    p += 1\nprint(\"Bus Full\")",
+    "scheme": ["Init", "While < 20", "Print", "Inc", "End"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "Bus Full"}],
+    "walkthrough": [
+      {"text": "Init.", "code": "p = 0"},
+      {"text": "Loop.", "code": "p = 0\nwhile p < 20:"},
+      {"text": "Board.", "code": "p = 0\nwhile p < 20:\n    print(\"Boarding...\")\n    p += 1"},
+      {"text": "Full.", "code": "p = 0\nwhile p < 20:\n    # ...\nprint(\"Bus Full\")"}
+    ]
+  },
+  {
+    "type": "for",
+    "title": "23. Sum Range",
+    "marks": 4,
+    "text": "<p>Sum numbers 1 to 10.</p><p>Write an algorithm that:</p><ul><li><code>total = 0</code></li><li>loop 1 to 10</li><li>add number to total</li><li>print total.</li></ul>",
+    "model": "t = 0\nfor i in range(1, 11):\n    t += i\nprint(t)",
+    "scheme": ["Init", "Range 1-11", "Accumulate", "Print"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "55"}],
+    "walkthrough": [
+      {"text": "Init.", "code": "t = 0"},
+      {"text": "Loop.", "code": "t = 0\nfor i in range(1, 11):\n    t += i"},
+      {"text": "Print.", "code": "t = 0\nfor i in range(1, 11):\n    t += i\nprint(t)"}
+    ]
   },
   {
     "type": "while",
     "title": "24. Traffic Light",
     "marks": 5,
-    "text": "<p>Wait for Green.</p><ul><li>Input light color.</li><li>While color is 'red', print 'Stop' and input again.</li><li>Print 'Go'.</li></ul>",
+    "text": "<p>Wait for green.</p><p>Write an algorithm that:</p><ul><li>inputs light color</li><li>while color is 'red', print 'Stop' and re-input</li><li>print 'Go'.</li></ul>",
     "model": "c = input()\nwhile c == \"red\":\n    print(\"Stop\")\n    c = input()\nprint(\"Go\")",
-    "scheme": ["Input", "While red", "Msg", "Re-input", "End"],
-    "tests": [{"name": "Red Red Green", "inputs": ["red", "red", "green"], "expected": "Go"}],
-    "walkthrough": [{"text": "Loop.", "code": "while c == 'red':"}]
+    "scheme": ["Input", "While red", "Print", "Re-input", "End"],
+    "tests": [{"name": "red green", "inputs": ["red", "green"], "expected": "Go"}],
+    "walkthrough": [
+      {"text": "Input.", "code": "c = input()"},
+      {"text": "Loop.", "code": "c = input()\nwhile c == \"red\":"},
+      {"text": "Wait.", "code": "c = input()\nwhile c == \"red\":\n    print(\"Stop\")\n    c = input()"},
+      {"text": "Go.", "code": "c = input()\nwhile c == \"red\":\n    # ...\nprint(\"Go\")"}
+    ]
   },
   {
     "type": "for",
-    "title": "25. Filter List",
+    "title": "25. Negative Detector",
     "marks": 5,
-    "text": "<p>Filter scores > 50.</p><ul><li><code>scores = [45, 60, 30, 80]</code>.</li><li>Loop through list.</li><li>If score > 50, print score.</li></ul>",
-    "model": "scores = [45, 60, 30, 80]\nfor s in scores:\n    if s > 50:\n        print(s)",
-    "scheme": ["List", "Loop", "Check > 50", "Print"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "60\n80"}],
-    "walkthrough": [{"text": "Iterate.", "code": "for s in scores:"}, {"text": "Filter.", "code": "    if s > 50:"}]
+    "text": "<p>Find negatives in <code>[10, -5, 20, -1]</code>.</p><p>Write an algorithm that:</p><ul><li>loops list</li><li>if number < 0, print 'Negative found'.</li></ul>",
+    "model": "nums = [10, -5, 20, -1]\nfor n in nums:\n    if n < 0:\n        print(\"Negative found\")",
+    "scheme": ["List", "Loop", "Check < 0", "Print"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "Negative found\nNegative found"}],
+    "walkthrough": [
+      {"text": "List.", "code": "nums = [10, -5, 20, -1]"},
+      {"text": "Loop.", "code": "nums = [10, -5, 20, -1]\nfor n in nums:"},
+      {"text": "Check.", "code": "nums = [10, -5, 20, -1]\nfor n in nums:\n    if n < 0:\n        print(\"Negative found\")"}
+    ]
   },
   {
     "type": "while",
-    "title": "26. Calculator Loop",
+    "title": "26. Simple Calculator",
     "marks": 6,
-    "text": "<p>Add numbers until 0.</p><ul><li><code>total = 0</code>.</li><li>Ask for number.</li><li>While number is not 0:</li><li>Add to total.</li><li>Ask for number.</li><li>Print total.</li></ul>",
+    "text": "<p>Add numbers until 0 is entered.</p><p>Write an algorithm that:</p><ul><li><code>total = 0</code></li><li>input number</li><li>while number != 0:</li><li>add to total</li><li>input number</li><li>print total.</li></ul>",
     "model": "t = 0\nn = int(input())\nwhile n != 0:\n    t += n\n    n = int(input())\nprint(t)",
     "scheme": ["Init", "Input", "While != 0", "Add", "Re-input", "Print"],
     "tests": [{"name": "10 20 0", "inputs": ["10", "20", "0"], "expected": "30"}],
-    "walkthrough": [{"text": "Start.", "code": "n = int(input())"}, {"text": "Loop.", "code": "while n != 0:"}, {"text": "Add.", "code": "    t += n"}]
+    "walkthrough": [
+      {"text": "Init.", "code": "t = 0\nn = int(input())"},
+      {"text": "Loop.", "code": "t = 0\nn = int(input())\nwhile n != 0:"},
+      {"text": "Add and re-ask.", "code": "t = 0\nn = int(input())\nwhile n != 0:\n    t += n\n    n = int(input())"},
+      {"text": "Result.", "code": "t = 0\nn = int(input())\nwhile n != 0:\n    # ...\nprint(t)"}
+    ]
   },
   {
     "type": "for",
-    "title": "27. Check Password List",
+    "title": "27. Vowel Counter",
     "marks": 5,
-    "text": "<p>Find 'admin'.</p><ul><li><code>users = ['guest', 'user', 'admin', 'test']</code>.</li><li>Loop list.</li><li>If item is 'admin', print 'Found'.</li></ul>",
-    "model": "users = ['guest', 'user', 'admin', 'test']\nfor u in users:\n    if u == 'admin':\n        print(\"Found\")",
-    "scheme": ["List", "Loop", "Check", "Print"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "Found"}],
-    "walkthrough": [{"text": "Check.", "code": "if u == 'admin':"}]
+    "text": "<p>Count vowels in a word.</p><p>Write an algorithm that:</p><ul><li>input word</li><li><code>count = 0</code></li><li>loop chars in word</li><li>if char in 'aeiou', increment count</li><li>print count.</li></ul>",
+    "model": "w = input()\nc = 0\nfor char in w:\n    if char in \"aeiou\":\n        c += 1\nprint(c)",
+    "scheme": ["Input", "Init", "Loop", "Check in string", "Inc", "Print"],
+    "tests": [{"name": "hello", "inputs": ["hello"], "expected": "2"}],
+    "walkthrough": [
+      {"text": "Input and init.", "code": "w = input()\nc = 0"},
+      {"text": "Loop.", "code": "w = input()\nc = 0\nfor char in w:"},
+      {"text": "Check vowel.", "code": "w = input()\nc = 0\nfor char in w:\n    if char in \"aeiou\":\n        c += 1"},
+      {"text": "Print.", "code": "w = input()\nc = 0\nfor char in w:\n    # ...\nprint(c)"}
+    ]
   },
   {
     "type": "while",
-    "title": "28. Double Up",
+    "title": "28. Secret Code",
     "marks": 5,
-    "text": "<p>Double until 100.</p><ul><li>Ask for start number <code>n</code>.</li><li>While <code>n</code> < 100:</li><li>Print <code>n</code>.</li><li><code>n = n * 2</code>.</li><li>Print 'Done'.</li></ul>",
-    "model": "n = int(input())\nwhile n < 100:\n    print(n)\n    n = n * 2\nprint(\"Done\")",
-    "scheme": ["Input", "While < 100", "Print", "Double", "End"],
-    "tests": [{"name": "10", "inputs": ["10"], "expected": "10\n20\n40\n80\nDone"}],
-    "walkthrough": [{"text": "Loop.", "code": "while n < 100:"}, {"text": "Double.", "code": "    n = n * 2"}]
+    "text": "<p>Enter code '99'.</p><p>Write an algorithm that:</p><ul><li>inputs code</li><li>while code != '99', print 'Wrong' and re-input</li><li>print 'Access'.</li></ul>",
+    "model": "c = input()\nwhile c != \"99\":\n    print(\"Wrong\")\n    c = input()\nprint(\"Access\")",
+    "scheme": ["Input", "While", "Msg", "Re-input", "End"],
+    "tests": [{"name": "12 99", "inputs": ["12", "99"], "expected": "Access"}],
+    "walkthrough": [
+      {"text": "Input.", "code": "c = input()"},
+      {"text": "Loop.", "code": "c = input()\nwhile c != \"99\":"},
+      {"text": "Retry.", "code": "c = input()\nwhile c != \"99\":\n    print(\"Wrong\")\n    c = input()"},
+      {"text": "Success.", "code": "c = input()\nwhile c != \"99\":\n    # ...\nprint(\"Access\")"}
+    ]
   },
   {
     "type": "for",
-    "title": "29. Separated String",
+    "title": "29. Reverse List",
+    "marks": 5,
+    "text": "<p>Print list in reverse.</p><p>Given <code>nums = [1, 2, 3]</code>.</p><ul><li>Loop <code>i</code> from 2 down to 0 (indices).</li><li>Print <code>nums[i]</code>.</li></ul>",
+    "model": "nums = [1, 2, 3]\nfor i in range(2, -1, -1):\n    print(nums[i])",
+    "scheme": ["List", "Range reverse", "Print index"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "3\n2\n1"}],
+    "walkthrough": [
+      {"text": "List.", "code": "nums = [1, 2, 3]"},
+      {"text": "Reverse Loop.", "code": "nums = [1, 2, 3]\nfor i in range(2, -1, -1):"},
+      {"text": "Print.", "code": "nums = [1, 2, 3]\nfor i in range(2, -1, -1):\n    print(nums[i])"}
+    ]
+  },
+  {
+    "type": "while",
+    "title": "30. Number Doubler",
+    "marks": 5,
+    "text": "<p>Double until > 100.</p><p>Write an algorithm that:</p><ul><li>input number <code>n</code></li><li>while <code>n</code> <= 100:</li><li>print <code>n</code></li><li><code>n = n * 2</code></li><li>print 'Finished'.</li></ul>",
+    "model": "n = int(input())\nwhile n <= 100:\n    print(n)\n    n = n * 2\nprint(\"Finished\")",
+    "scheme": ["Input", "While <= 100", "Print", "Double", "End"],
+    "tests": [{"name": "40", "inputs": ["40"], "expected": "40\n80\nFinished"}],
+    "walkthrough": [
+      {"text": "Input.", "code": "n = int(input())"},
+      {"text": "Loop.", "code": "n = int(input())\nwhile n <= 100:"},
+      {"text": "Print and Double.", "code": "n = int(input())\nwhile n <= 100:\n    print(n)\n    n = n * 2"},
+      {"text": "End.", "code": "n = int(input())\nwhile n <= 100:\n    # ...\nprint(\"Finished\")"}
+    ]
+  },
+  {
+    "type": "for",
+    "title": "31. Password list check",
+    "marks": 5,
+    "text": "<p>Check weak passwords.</p><p><code>pws = ['123', 'admin', 'pass']</code>.</p><ul><li>Loop list</li><li>if len(pw) < 4, print 'Weak: ' + pw.</li></ul>",
+    "model": "pws = ['123', 'admin', 'pass']\nfor p in pws:\n    if len(p) < 4:\n        print(\"Weak: \" + p)",
+    "scheme": ["List", "Loop", "Check len", "Print"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "Weak: 123"}],
+    "walkthrough": [
+      {"text": "List.", "code": "pws = ['123', 'admin', 'pass']"},
+      {"text": "Loop.", "code": "pws = ['123', 'admin', 'pass']\nfor p in pws:"},
+      {"text": "Check.", "code": "pws = ['123', 'admin', 'pass']\nfor p in pws:\n    if len(p) < 4:\n        print(\"Weak: \" + p)"}
+    ]
+  },
+  {
+    "type": "while",
+    "title": "32. Yes/No Validator",
+    "marks": 5,
+    "text": "<p>Ask user to continue.</p><p>Write an algorithm that:</p><ul><li>input <code>ans</code></li><li>while <code>ans</code> != 'y' and <code>ans</code> != 'n':</li><li>re-input</li><li>print 'Accepted'.</li></ul>",
+    "model": "ans = input()\nwhile ans != 'y' and ans != 'n':\n    ans = input()\nprint(\"Accepted\")",
+    "scheme": ["Input", "While AND condition", "Re-input", "End"],
+    "tests": [{"name": "a b y", "inputs": ["a", "b", "y"], "expected": "Accepted"}],
+    "walkthrough": [
+      {"text": "Input.", "code": "ans = input()"},
+      {"text": "Loop.", "code": "ans = input()\nwhile ans != 'y' and ans != 'n':"},
+      {"text": "Retry.", "code": "ans = input()\nwhile ans != 'y' and ans != 'n':\n    ans = input()"},
+      {"text": "End.", "code": "ans = input()\nwhile ans != 'y' and ans != 'n':\n    # ...\nprint(\"Accepted\")"}
+    ]
+  },
+  {
+    "type": "for",
+    "title": "33. List Total",
     "marks": 4,
-    "text": "<p>Print letters with dash.</p><ul><li>Ask for word.</li><li>Loop through characters.</li><li>Print char + '-'.</li></ul>",
-    "model": "w = input()\nfor c in w:\n    print(c + \"-\")",
-    "scheme": ["Input", "Loop", "Print format"],
-    "tests": [{"name": "Hi", "inputs": ["Hi"], "expected": "H-\ni-"}],
-    "walkthrough": [{"text": "Format.", "code": "print(c + '-')"}]
+    "text": "<p>Sum a predefined list.</p><p><code>nums = [5, 10, 15]</code>.</p><ul><li>Init total 0</li><li>Loop list adding numbers</li><li>Print total.</li></ul>",
+    "model": "nums = [5, 10, 15]\nt = 0\nfor n in nums:\n    t += n\nprint(t)",
+    "scheme": ["List", "Init", "Loop", "Add", "Print"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "30"}],
+    "walkthrough": [
+      {"text": "Setup.", "code": "nums = [5, 10, 15]\nt = 0"},
+      {"text": "Loop sum.", "code": "nums = [5, 10, 15]\nt = 0\nfor n in nums:\n    t += n"},
+      {"text": "Print.", "code": "nums = [5, 10, 15]\nt = 0\nfor n in nums:\n    t += n\nprint(t)"}
+    ]
   },
   {
     "type": "while",
-    "title": "30. Number of Digits",
+    "title": "34. Count Digits",
     "marks": 5,
-    "text": "<p>Count digits by division.</p><ul><li>Ask for <code>num</code>.</li><li><code>count = 0</code>.</li><li>While <code>num</code> > 0:</li><li><code>num = num // 10</code> (integer division).</li><li>Increment count.</li><li>Print count.</li></ul>",
-    "model": "num = int(input())\nc = 0\nwhile num > 0:\n    num = num // 10\n    c += 1\nprint(c)",
-    "scheme": ["Input", "While > 0", "Floor div", "Count", "Print"],
+    "text": "<p>Count digits in number.</p><p>Write an algorithm that:</p><ul><li>input number <code>n</code></li><li><code>count = 0</code></li><li>while <code>n</code> > 0:</li><li><code>n = n // 10</code> (integer division)</li><li>increment count</li><li>print count.</li></ul>",
+    "model": "n = int(input())\nc = 0\nwhile n > 0:\n    n = n // 10\n    c += 1\nprint(c)",
+    "scheme": ["Input", "Init", "While > 0", "Div 10", "Inc", "Print"],
     "tests": [{"name": "123", "inputs": ["123"], "expected": "3"}],
-    "walkthrough": [{"text": "Strip digit.", "code": "num = num // 10"}, {"text": "Count.", "code": "c += 1"}]
+    "walkthrough": [
+      {"text": "Input.", "code": "n = int(input())\nc = 0"},
+      {"text": "Loop.", "code": "n = int(input())\nc = 0\nwhile n > 0:"},
+      {"text": "Reduce n and count.", "code": "n = int(input())\nc = 0\nwhile n > 0:\n    n = n // 10\n    c += 1"},
+      {"text": "Print.", "code": "n = int(input())\nc = 0\nwhile n > 0:\n    # ...\nprint(c)"}
+    ]
   },
   {
     "type": "for",
-    "title": "31. Sum Evens",
-    "marks": 5,
-    "text": "<p>Sum even numbers in list.</p><ul><li><code>nums = [1, 2, 3, 4, 5, 6]</code>.</li><li>Loop list.</li><li>If even, add to total.</li><li>Print total.</li></ul>",
-    "model": "nums = [1, 2, 3, 4, 5, 6]\nt = 0\nfor n in nums:\n    if n % 2 == 0:\n        t += n\nprint(t)",
-    "scheme": ["List", "Init", "Loop", "Check even", "Sum", "Print"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "12"}],
-    "walkthrough": [{"text": "Check.", "code": "if n % 2 == 0:"}, {"text": "Add.", "code": "    t += n"}]
-  },
-  {
-    "type": "while",
-    "title": "32. Valid Score",
-    "marks": 5,
-    "text": "<p>Score 0-10.</p><ul><li>Input score.</li><li>While score < 0 or score > 10, error and retry.</li><li>Print 'Saved'.</li></ul>",
-    "model": "s = int(input())\nwhile s < 0 or s > 10:\n    print(\"Bad\")\n    s = int(input())\nprint(\"Saved\")",
-    "scheme": ["Input", "While OR", "Retry", "End"],
-    "tests": [{"name": "15 then 5", "inputs": ["15", "5"], "expected": "Saved"}],
-    "walkthrough": [{"text": "Condition.", "code": "while s < 0 or s > 10:"}]
-  },
-  {
-    "type": "for",
-    "title": "33. Name Lengths",
+    "title": "35. Print Evens",
     "marks": 4,
-    "text": "<p>Print lengths.</p><ul><li><code>names = ['Mo', 'Sarah', 'Tim']</code>.</li><li>Loop list.</li><li>Print name and its length.</li></ul>",
-    "model": "names = ['Mo', 'Sarah', 'Tim']\nfor n in names:\n    print(n + \" \" + str(len(n)))",
-    "scheme": ["List", "Loop", "Print len"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "Mo 2"}],
-    "walkthrough": [{"text": "Get len.", "code": "len(n)"}]
+    "text": "<p>Evens from 2 to 10.</p><p>Write an algorithm that:</p><ul><li>Loop 2 to 11 with step 2</li><li>Print i.</li></ul>",
+    "model": "for i in range(2, 12, 2):\n    print(i)",
+    "scheme": ["Range step", "Print"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "2\n4\n6\n8\n10"}],
+    "walkthrough": [
+      {"text": "Loop step 2.", "code": "for i in range(2, 12, 2):\n    print(i)"}
+    ]
   },
   {
     "type": "while",
-    "title": "34. Deposit until 1000",
+    "title": "36. Elevator Logic",
     "marks": 5,
-    "text": "<p>Save money.</p><ul><li><code>bal = 0</code>.</li><li>While <code>bal</code> < 1000:</li><li>Input deposit.</li><li>Add to bal.</li><li>Print 'Rich'.</li></ul>",
-    "model": "bal = 0\nwhile bal < 1000:\n    bal += int(input())\nprint(\"Rich\")",
-    "scheme": ["Init", "While", "Add input", "Print"],
-    "tests": [{"name": "500 500", "inputs": ["500", "500"], "expected": "Rich"}],
-    "walkthrough": [{"text": "Loop.", "code": "while bal < 1000:"}]
+    "text": "<p>Go up to floor 5.</p><p>Write an algorithm that:</p><ul><li><code>floor = 0</code></li><li>while <code>floor</code> < 5:</li><li><code>floor += 1</code></li><li>print floor</li><li>print 'Ding'.</li></ul>",
+    "model": "f = 0\nwhile f < 5:\n    f += 1\n    print(f)\nprint(\"Ding\")",
+    "scheme": ["Init", "While", "Inc", "Print", "End"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "5\nDing"}],
+    "walkthrough": [
+      {"text": "Init.", "code": "f = 0"},
+      {"text": "Loop.", "code": "f = 0\nwhile f < 5:"},
+      {"text": "Move up.", "code": "f = 0\nwhile f < 5:\n    f += 1\n    print(f)"},
+      {"text": "Ding.", "code": "f = 0\nwhile f < 5:\n    # ...\nprint(\"Ding\")"}
+    ]
   },
   {
     "type": "for",
-    "title": "35. Cube Numbers",
+    "title": "37. Max Finder",
+    "marks": 5,
+    "text": "<p>Find largest input.</p><p>Write an algorithm that:</p><ul><li><code>max_val = 0</code></li><li>loop 3 times</li><li>input number</li><li>if number > max_val, update max_val</li><li>print max_val.</li></ul>",
+    "model": "m = 0\nfor i in range(3):\n    n = int(input())\n    if n > m:\n        m = n\nprint(m)",
+    "scheme": ["Init", "Loop 3", "Input", "Check >", "Update", "Print"],
+    "tests": [{"name": "1 5 2", "inputs": ["1", "5", "2"], "expected": "5"}],
+    "walkthrough": [
+      {"text": "Init.", "code": "m = 0"},
+      {"text": "Loop.", "code": "m = 0\nfor i in range(3):\n    n = int(input())"},
+      {"text": "Compare.", "code": "m = 0\nfor i in range(3):\n    n = int(input())\n    if n > m:\n        m = n"},
+      {"text": "Print.", "code": "m = 0\nfor i in range(3):\n    # ...\nprint(m)"}
+    ]
+  },
+  {
+    "type": "while",
+    "title": "38. Fuel Pump",
+    "marks": 5,
+    "text": "<p>Stop at 50L.</p><p>Write an algorithm that:</p><ul><li><code>fuel = 0</code></li><li>while <code>fuel</code> < 50:</li><li>print <code>fuel</code></li><li><code>fuel += 10</code></li><li>print 'Full'.</li></ul>",
+    "model": "f = 0\nwhile f < 50:\n    print(f)\n    f += 10\nprint(\"Full\")",
+    "scheme": ["Init", "While", "Print", "Inc", "End"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "40\nFull"}],
+    "walkthrough": [
+      {"text": "Init.", "code": "f = 0"},
+      {"text": "Loop.", "code": "f = 0\nwhile f < 50:\n    print(f)\n    f += 10"},
+      {"text": "Full.", "code": "f = 0\nwhile f < 50:\n    # ...\nprint(\"Full\")"}
+    ]
+  },
+  {
+    "type": "for",
+    "title": "39. Greeting List",
     "marks": 4,
-    "text": "<p>Print cubes 1 to 5.</p><ul><li>Loop 1 to 5.</li><li>Print i * i * i.</li></ul>",
-    "model": "for i in range(1, 6):\n    print(i * i * i)",
-    "scheme": ["Range 1-6", "Calc", "Print"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "1\n8\n27\n64\n125"}],
-    "walkthrough": [{"text": "Cube.", "code": "print(i*i*i)"}]
+    "text": "<p>Greet everyone.</p><p><code>people = ['Ann', 'Bob']</code>.</p><ul><li>Loop list.</li><li>Print 'Hello ' + name.</li></ul>",
+    "model": "p = ['Ann', 'Bob']\nfor name in p:\n    print(\"Hello \" + name)",
+    "scheme": ["List", "Loop", "Print concat"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "Hello Ann\nHello Bob"}],
+    "walkthrough": [
+      {"text": "List.", "code": "p = ['Ann', 'Bob']"},
+      {"text": "Loop.", "code": "p = ['Ann', 'Bob']\nfor name in p:\n    print(\"Hello \" + name)"}
+    ]
   },
   {
     "type": "while",
-    "title": "36. Elevator",
+    "title": "40. Math Tester",
     "marks": 5,
-    "text": "<p>Go up to floor 10.</p><ul><li><code>floor = 1</code>.</li><li>While <code>floor</code> < 10:</li><li>Print floor.</li><li><code>floor += 1</code>.</li><li>Print 'Arrived'.</li></ul>",
-    "model": "f = 1\nwhile f < 10:\n    print(f)\n    f += 1\nprint(\"Arrived\")",
-    "scheme": ["Init", "While < 10", "Print", "Increment", "End"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "9\nArrived"}],
-    "walkthrough": [{"text": "Inc.", "code": "f += 1"}]
+    "text": "<p>Answer 10.</p><p>Write an algorithm that:</p><ul><li>input answer to '5 + 5'</li><li>while ans != 10:</li><li>print 'Wrong'</li><li>re-input</li><li>print 'Correct'.</li></ul>",
+    "model": "a = int(input())\nwhile a != 10:\n    print(\"Wrong\")\n    a = int(input())\nprint(\"Correct\")",
+    "scheme": ["Input", "While != 10", "Msg", "Re-input", "End"],
+    "tests": [{"name": "5 10", "inputs": ["5", "10"], "expected": "Correct"}],
+    "walkthrough": [
+      {"text": "Input.", "code": "a = int(input())"},
+      {"text": "Loop.", "code": "a = int(input())\nwhile a != 10:"},
+      {"text": "Retry.", "code": "a = int(input())\nwhile a != 10:\n    print(\"Wrong\")\n    a = int(input())"},
+      {"text": "Correct.", "code": "a = int(input())\nwhile a != 10:\n    # ...\nprint(\"Correct\")"}
+    ]
   },
   {
     "type": "for",
-    "title": "37. Print Asterisks",
+    "title": "41. Times Table 3",
     "marks": 4,
-    "text": "<p>Print star line.</p><ul><li>Input <code>n</code>.</li><li>Loop <code>n</code> times.</li><li>Print '*' inside loop.</li></ul>",
-    "model": "n = int(input())\nfor i in range(n):\n    print(\"*\")",
-    "scheme": ["Input", "Loop n", "Print"],
-    "tests": [{"name": "2", "inputs": ["2"], "expected": "*\n*"}],
-    "walkthrough": [{"text": "Loop.", "code": "for i in range(n):"}]
+    "text": "<p>3 times table.</p><ul><li>Loop 1 to 12.</li><li>Print <code>i * 3</code>.</li></ul>",
+    "model": "for i in range(1, 13):\n    print(i * 3)",
+    "scheme": ["Range 1-13", "Print * 3"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "3\n6\n9"}],
+    "walkthrough": [
+      {"text": "Loop.", "code": "for i in range(1, 13):\n    print(i * 3)"}
+    ]
   },
   {
     "type": "while",
-    "title": "38. Alarm Check",
+    "title": "42. Temperature Drop",
     "marks": 5,
-    "text": "<p>Monitor Temp.</p><ul><li>Input temp.</li><li>While temp < 100:</li><li>Print 'Safe'.</li><li>Input temp.</li><li>Print 'Alarm'.</li></ul>",
-    "model": "t = int(input())\nwhile t < 100:\n    print(\"Safe\")\n    t = int(input())\nprint(\"Alarm\")",
-    "scheme": ["Input", "While < 100", "Msg", "Re-input", "End"],
-    "tests": [{"name": "90 110", "inputs": ["90", "110"], "expected": "Alarm"}],
-    "walkthrough": [{"text": "Check.", "code": "while t < 100:"}]
+    "text": "<p>Cool down.</p><ul><li>Input temp.</li><li>While temp > 20:</li><li>print temp</li><li><code>temp -= 1</code></li><li>print 'Cool'.</li></ul>",
+    "model": "t = int(input())\nwhile t > 20:\n    print(t)\n    t -= 1\nprint(\"Cool\")",
+    "scheme": ["Input", "While > 20", "Print", "Dec", "End"],
+    "tests": [{"name": "22", "inputs": ["22"], "expected": "22\n21\nCool"}],
+    "walkthrough": [
+      {"text": "Input.", "code": "t = int(input())"},
+      {"text": "Loop.", "code": "t = int(input())\nwhile t > 20:\n    print(t)\n    t -= 1"},
+      {"text": "End.", "code": "t = int(input())\nwhile t > 20:\n    # ...\nprint(\"Cool\")"}
+    ]
   },
   {
     "type": "for",
-    "title": "39. Find Min",
+    "title": "43. Name Search",
     "marks": 5,
-    "text": "<p>Smallest number.</p><ul><li><code>nums = [8, 2, 15, 4]</code>.</li><li>Set min to first item.</li><li>Loop list.</li><li>If item < min, update min.</li><li>Print min.</li></ul>",
-    "model": "nums = [8, 2, 15, 4]\nm = nums[0]\nfor n in nums:\n    if n < m:\n        m = n\nprint(m)",
-    "scheme": ["Init", "Loop", "Check <", "Update", "Print"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "2"}],
-    "walkthrough": [{"text": "Compare.", "code": "if n < m: m = n"}]
+    "text": "<p>Find 'Tim'.</p><p><code>names = ['Ann', 'Tim', 'Bob']</code>.</p><ul><li>Loop list.</li><li>If name is 'Tim', print 'Found'.</li></ul>",
+    "model": "names = ['Ann', 'Tim', 'Bob']\nfor n in names:\n    if n == 'Tim':\n        print(\"Found\")",
+    "scheme": ["List", "Loop", "Check Tim", "Print"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "Found"}],
+    "walkthrough": [
+      {"text": "List.", "code": "names = ['Ann', 'Tim', 'Bob']"},
+      {"text": "Loop.", "code": "names = ['Ann', 'Tim', 'Bob']\nfor n in names:"},
+      {"text": "Check.", "code": "names = ['Ann', 'Tim', 'Bob']\nfor n in names:\n    if n == 'Tim':\n        print(\"Found\")"}
+    ]
   },
   {
     "type": "while",
-    "title": "40. Username Valid",
+    "title": "44. Ticket Counter",
     "marks": 5,
-    "text": "<p>Length > 5.</p><ul><li>Input username.</li><li>While len(username) <= 5:</li><li>Print 'Too short'.</li><li>Input username.</li><li>Print 'OK'.</li></ul>",
-    "model": "u = input()\nwhile len(u) <= 5:\n    print(\"Too short\")\n    u = input()\nprint(\"OK\")",
-    "scheme": ["Input", "While len <= 5", "Retry", "End"],
-    "tests": [{"name": "Short", "inputs": ["bob", "robert"], "expected": "OK"}],
-    "walkthrough": [{"text": "Check len.", "code": "while len(u) <= 5:"}]
+    "text": "<p>Count tickets.</p><ul><li><code>count = 0</code></li><li>input 'More? (y/n)'</li><li>while input == 'y':</li><li>inc count</li><li>input 'More? (y/n)'</li><li>print count.</li></ul>",
+    "model": "c = 0\nm = input()\nwhile m == 'y':\n    c += 1\n    m = input()\nprint(c)",
+    "scheme": ["Init", "Input", "While y", "Inc", "Re-input", "Print"],
+    "tests": [{"name": "y y n", "inputs": ["y", "y", "n"], "expected": "2"}],
+    "walkthrough": [
+      {"text": "Init.", "code": "c = 0\nm = input()"},
+      {"text": "Loop.", "code": "c = 0\nm = input()\nwhile m == 'y':"},
+      {"text": "Count and ask.", "code": "c = 0\nm = input()\nwhile m == 'y':\n    c += 1\n    m = input()"},
+      {"text": "Result.", "code": "c = 0\nm = input()\nwhile m == 'y':\n    # ...\nprint(c)"}
+    ]
   },
   {
     "type": "for",
-    "title": "41. Power of 2",
+    "title": "45. Sum Input Loop",
+    "marks": 5,
+    "text": "<p>Sum 3 numbers.</p><ul><li><code>t = 0</code></li><li>Loop 3 times.</li><li>Input <code>n</code>.</li><li>Add to <code>t</code>.</li><li>Print <code>t</code>.</li></ul>",
+    "model": "t = 0\nfor i in range(3):\n    n = int(input())\n    t += n\nprint(t)",
+    "scheme": ["Init", "Loop 3", "Input", "Add", "Print"],
+    "tests": [{"name": "1 1 1", "inputs": ["1", "1", "1"], "expected": "3"}],
+    "walkthrough": [
+      {"text": "Init.", "code": "t = 0"},
+      {"text": "Loop.", "code": "t = 0\nfor i in range(3):\n    n = int(input())\n    t += n"},
+      {"text": "Print.", "code": "t = 0\nfor i in range(3):\n    # ...\nprint(t)"}
+    ]
+  },
+  {
+    "type": "while",
+    "title": "46. Negative Stop",
+    "marks": 5,
+    "text": "<p>Input until negative.</p><ul><li>Input <code>n</code>.</li><li>While <code>n</code> >= 0:</li><li>print <code>n</code></li><li>Input <code>n</code>.</li><li>Print 'Done'.</li></ul>",
+    "model": "n = int(input())\nwhile n >= 0:\n    print(n)\n    n = int(input())\nprint(\"Done\")",
+    "scheme": ["Input", "While >= 0", "Print", "Re-input", "End"],
+    "tests": [{"name": "5 -1", "inputs": ["5", "-1"], "expected": "5\nDone"}],
+    "walkthrough": [
+      {"text": "Input.", "code": "n = int(input())"},
+      {"text": "Loop.", "code": "n = int(input())\nwhile n >= 0:\n    print(n)\n    n = int(input())"},
+      {"text": "End.", "code": "n = int(input())\nwhile n >= 0:\n    # ...\nprint(\"Done\")"}
+    ]
+  },
+  {
+    "type": "for",
+    "title": "47. Double Value",
     "marks": 4,
-    "text": "<p>Powers of 2.</p><ul><li>Loop <code>i</code> from 1 to 5.</li><li>Print <code>2 ** i</code>.</li></ul>",
-    "model": "for i in range(1, 6):\n    print(2 ** i)",
-    "scheme": ["Range", "Calc power", "Print"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "2\n4\n8\n16\n32"}],
-    "walkthrough": [{"text": "Power.", "code": "print(2 ** i)"}]
+    "text": "<p>Double input.</p><ul><li>Input number.</li><li>Loop 2 times.</li><li>Multiply number by 2.</li><li>Print result.</li></ul>",
+    "model": "n = int(input())\nfor i in range(2):\n    n = n * 2\nprint(n)",
+    "scheme": ["Input", "Loop 2", "Calc", "Print"],
+    "tests": [{"name": "2 -> 8", "inputs": ["2"], "expected": "8"}],
+    "walkthrough": [
+      {"text": "Input.", "code": "n = int(input())"},
+      {"text": "Loop double.", "code": "n = int(input())\nfor i in range(2):\n    n = n * 2"},
+      {"text": "Print.", "code": "n = int(input())\nfor i in range(2):\n    # ...\nprint(n)"}
+    ]
   },
   {
     "type": "while",
-    "title": "42. Simple Chatbot",
+    "title": "48. Loading Bar",
     "marks": 5,
-    "text": "<p>Talk until 'bye'.</p><ul><li>Input text.</li><li>While text != 'bye':</li><li>Print 'Nice'.</li><li>Input text.</li><li>Print 'See ya'.</li></ul>",
-    "model": "t = input()\nwhile t != \"bye\":\n    print(\"Nice\")\n    t = input()\nprint(\"See ya\")",
-    "scheme": ["Input", "While != bye", "Response", "Re-input", "End"],
-    "tests": [{"name": "hi bye", "inputs": ["hi", "bye"], "expected": "See ya"}],
-    "walkthrough": [{"text": "Loop.", "code": "while t != 'bye':"}]
+    "text": "<p>Print 5 stars.</p><ul><li><code>count = 0</code>.</li><li>While <code>count</code> < 5:</li><li>print '*'</li><li>inc count.</li></ul>",
+    "model": "c = 0\nwhile c < 5:\n    print(\"*\")\n    c += 1",
+    "scheme": ["Init", "While < 5", "Print", "Inc"],
+    "tests": [{"name": "Run", "inputs": [], "expected": "*\n*\n*\n*\n*"}],
+    "walkthrough": [
+      {"text": "Init.", "code": "c = 0"},
+      {"text": "Loop.", "code": "c = 0\nwhile c < 5:\n    print(\"*\")\n    c += 1"}
+    ]
   },
   {
     "type": "for",
-    "title": "43. Specific Char",
+    "title": "49. Cubes List",
     "marks": 4,
-    "text": "<p>Find 'x'.</p><ul><li>Input string.</li><li>Loop chars.</li><li>If char is 'x', print 'Found x'.</li></ul>",
-    "model": "s = input()\nfor c in s:\n    if c == 'x':\n        print(\"Found x\")",
-    "scheme": ["Input", "Loop", "Check x", "Print"],
-    "tests": [{"name": "axb", "inputs": ["axb"], "expected": "Found x"}],
-    "walkthrough": [{"text": "Check.", "code": "if c == 'x':"}]
-  },
-  {
-    "type": "while",
-    "title": "44. Interest Doubler",
-    "marks": 6,
-    "text": "<p>Double money (10% rate).</p><ul><li><code>money = 100</code>.</li><li><code>year = 0</code>.</li><li>While <code>money</code> < 200:</li><li><code>money = money * 1.1</code>.</li><li><code>year += 1</code>.</li><li>Print year.</li></ul>",
-    "model": "m = 100\ny = 0\nwhile m < 200:\n    m = m * 1.1\n    y += 1\nprint(y)",
-    "scheme": ["Init", "While < 200", "Calc interest", "Inc year", "Print"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "8"}],
-    "walkthrough": [{"text": "Interest.", "code": "m = m * 1.1"}]
-  },
-  {
-    "type": "for",
-    "title": "45. Sum List User",
-    "marks": 5,
-    "text": "<p>Sum 5 inputs.</p><ul><li><code>total = 0</code>.</li><li>Loop 5 times.</li><li>Input number.</li><li>Add to total.</li><li>Print total.</li></ul>",
-    "model": "t = 0\nfor i in range(5):\n    n = int(input())\n    t += n\nprint(t)",
-    "scheme": ["Init", "Loop 5", "Input", "Add", "Print"],
-    "tests": [{"name": "Ones", "inputs": ["1","1","1","1","1"], "expected": "5"}],
-    "walkthrough": [{"text": "Loop 5.", "code": "for i in range(5):"}]
-  },
-  {
-    "type": "while",
-    "title": "46. Shopping List",
-    "marks": 5,
-    "text": "<p>List items.</p><ul><li>Input item.</li><li>While item != 'end':</li><li>Print 'Added ' + item.</li><li>Input item.</li></ul>",
-    "model": "i = input()\nwhile i != \"end\":\n    print(\"Added \" + i)\n    i = input()",
-    "scheme": ["Input", "While != end", "Print", "Re-input"],
-    "tests": [{"name": "milk end", "inputs": ["milk", "end"], "expected": "Added milk"}],
-    "walkthrough": [{"text": "Check.", "code": "while i != 'end':"}]
-  },
-  {
-    "type": "for",
-    "title": "47. Double List",
-    "marks": 4,
-    "text": "<p>Multiply list by 2.</p><ul><li><code>nums = [1, 5, 10]</code>.</li><li>Loop list.</li><li>Print num * 2.</li></ul>",
-    "model": "nums = [1, 5, 10]\nfor n in nums:\n    print(n * 2)",
+    "text": "<p>Print cubes of list.</p><p><code>nums = [2, 3]</code>.</p><ul><li>Loop list.</li><li>Print n * n * n.</li></ul>",
+    "model": "nums = [2, 3]\nfor n in nums:\n    print(n * n * n)",
     "scheme": ["List", "Loop", "Calc", "Print"],
-    "tests": [{"name": "Run", "inputs": [], "expected": "2\n10\n20"}],
-    "walkthrough": [{"text": "Double.", "code": "print(n * 2)"}]
+    "tests": [{"name": "Run", "inputs": [], "expected": "8\n27"}],
+    "walkthrough": [
+      {"text": "List.", "code": "nums = [2, 3]"},
+      {"text": "Loop cube.", "code": "nums = [2, 3]\nfor n in nums:\n    print(n * n * n)"}
+    ]
   },
   {
     "type": "while",
-    "title": "48. Valid Month",
+    "title": "50. Login Loop",
     "marks": 5,
-    "text": "<p>Month 1-12.</p><ul><li>Input month.</li><li>While month < 1 or month > 12:</li><li>Print 'Invalid'.</li><li>Input month.</li><li>Print 'Valid'.</li></ul>",
-    "model": "m = int(input())\nwhile m < 1 or m > 12:\n    print(\"Invalid\")\n    m = int(input())\nprint(\"Valid\")",
-    "scheme": ["Input", "While OR", "Re-input", "End"],
-    "tests": [{"name": "13 12", "inputs": ["13", "12"], "expected": "Valid"}],
-    "walkthrough": [{"text": "Range.", "code": "while m < 1 or m > 12:"}]
-  },
-  {
-    "type": "for",
-    "title": "49. Char codes",
-    "marks": 4,
-    "text": "<p>Print ASCII.</p><ul><li>Input string.</li><li>Loop chars.</li><li>Print <code>ord(char)</code>.</li></ul>",
-    "model": "s = input()\nfor c in s:\n    print(ord(c))",
-    "scheme": ["Input", "Loop", "Ord", "Print"],
-    "tests": [{"name": "A", "inputs": ["A"], "expected": "65"}],
-    "walkthrough": [{"text": "Ord.", "code": "print(ord(c))"}]
-  },
-  {
-    "type": "while",
-    "title": "50. Factor Finder",
-    "marks": 5,
-    "text": "<p>Find first factor > 1.</p><ul><li>Input <code>n</code> (e.g. 15).</li><li><code>i = 2</code>.</li><li>While <code>n % i != 0</code>:</li><li><code>i += 1</code>.</li><li>Print <code>i</code>.</li></ul>",
-    "model": "n = int(input())\ni = 2\nwhile n % i != 0:\n    i += 1\nprint(i)",
-    "scheme": ["Input", "Init 2", "While mod != 0", "Inc", "Print"],
-    "tests": [{"name": "15", "inputs": ["15"], "expected": "3"}],
-    "walkthrough": [{"text": "Check mod.", "code": "while n % i != 0:"}, {"text": "Inc.", "code": "    i += 1"}]
+    "text": "<p>Login 'user'.</p><ul><li>Input name.</li><li>While name != 'user':</li><li>Print 'Unknown'</li><li>Input name.</li><li>Print 'Hi user'.</li></ul>",
+    "model": "n = input()\nwhile n != 'user':\n    print(\"Unknown\")\n    n = input()\nprint(\"Hi user\")",
+    "scheme": ["Input", "While != user", "Msg", "Re-input", "End"],
+    "tests": [{"name": "a user", "inputs": ["a", "user"], "expected": "Hi user"}],
+    "walkthrough": [
+      {"text": "Input.", "code": "n = input()"},
+      {"text": "Loop.", "code": "n = input()\nwhile n != 'user':"},
+      {"text": "Retry.", "code": "n = input()\nwhile n != 'user':\n    print(\"Unknown\")\n    n = input()"},
+      {"text": "Success.", "code": "n = input()\nwhile n != 'user':\n    # ...\nprint(\"Hi user\")"}
+    ]
   }
 ]
